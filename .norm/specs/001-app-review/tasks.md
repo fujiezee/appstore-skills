@@ -6,4 +6,4 @@
 - [x] Unit tests, and a try with Apple's real page
 - [x] READMEs in English and Chinese, with images
 - [x] Evals run through subagents; limits are in `evals/README.md`
-- [ ] Published
+- [x] Published
