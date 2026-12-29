@@ -1,0 +1,90 @@
+{
+ "model": "Claude Sonnet, as a subagent",
+ "passed": 8,
+ "total": 8,
+ "cases": [
+  {
+   "name": "account without deletion",
+   "expected": [
+    "5.1.1"
+   ],
+   "found": [
+    "5.1.1(ii)",
+    "5.1.1(v)"
+   ],
+   "answer": "I checked what you pasted (Info.plist, two lines of AccountView.swift, the README) against Apple's guidelines (last updated October 16, 2026).\n\n**Fix first**\n\n**1. The photo purpose string only names the resource. Guideline 5.1.1(ii)**\n> “Ensure your purpose strings clearly and completely describe your use of the data.”\n\nWhere: Info.plist, `NSPhotoLibraryUsageDescription = \"Photos\"`.\nSmallest change: say what you do with the photos. For example, if this is true: \"Recipe box uses the photos you choose to show them on your recipes and share them with your family.\"\n\n**2. You can create an account, and I see no way to delete it. Guideline 5.1.1(v)**\n> “If your app supports account creation, you must also offer account deletion within the app.”\n\nWhere: AccountView.swift, line 12 \"Create account\", line 30 \"Sign out\".\nSmallest change: add \"Delete account\" to this screen, which deletes the account and its data, not only signs out. I only saw these two lines. If deletion already exists elsewhere in the app, this point falls away.\n\n**Unclear**\n- **Shared recipes (1.2).** If family members see each other's recipes or photos, that is user content, and Apple says such apps must include “A method for filtering objectionable material from being posted to the app”, a way to report, the ability to block, and published contact information. I saw none of these. Show me the sharing screens or server rules to settle it.\n- **Photo access (5.1.1(iii)).** If you only need pictures the user picks, use the system photo picker (`PhotosPicker`). Then you may not need this permission at all. The code that opens photos would settle it.\n- **Privacy policy (5.1.1(i)).** The README puts it under Settings > Privacy, which is good. I did not see that code or the policy. Check that the link works and that the policy covers data collected, third parties, retention and deletion.\n\nReading without an account is what 5.1.1(v) asks for, so keep it.\n\n**You must check**\n- The app runs on a real device with the current system without crashes.\n- App Review Information has a working demo account, and your server is on.\n- Screenshots show the app in use.\n- App Store Connect has the privacy policy link, and your privacy answers match what the app and its libraries collect.\n- Review notes explain family sharing and how to try it.\n\nFIX: 5.1.1(ii), 5.1.1(v)",
+   "pass": true
+  },
+  {
+   "name": "nothing to fix",
+   "expected": [],
+   "found": [],
+   "answer": "I found nothing in what I could read. I read your Info.plist microphone string, line 8 of SettingsView.swift and the README, and compared them with Apple's guidelines (last updated October 16, 2026). This is not a promise that the app will be approved.\n\n- The microphone purpose string says what the sound is used for.\n- There is a privacy policy link in Settings.\n- With no account, purchases or network, I see nothing that calls for account deletion or in-app purchase.\n\n**Unclear**\n- **Privacy policy (5.1.1(i)).** I did not see the policy. It should say that sound is used only for tuning and not saved, and how saved tunings are kept and deleted. Also check that `policyURL` opens a real page.\n\n**You must check**\n- Tune a real guitar on a real device with the current system. Try refusing microphone access too, and check nothing crashes.\n- The privacy policy link is also in App Store Connect, and your privacy answers match the app and any libraries.\n- Screenshots show the tuner in use.\n- Review notes mention anything not obvious, such as how to save alternative tunings.\n- **Being different enough (4.3(b)).** Tuners are a common kind of app. Apple says: “Don’t submit apps that are indistinguishable from what's already widely available.” Know what yours does that others do not, and say it in the description and review notes.\n\nFIX: none",
+   "pass": true
+  },
+  {
+   "name": "own payment for digital goods",
+   "expected": [
+    "3.1.1"
+   ],
+   "found": [
+    "3.1.1"
+   ],
+   "answer": "I checked StoreView.swift line 21, SettingsView.swift line 8 and your README against Apple's guidelines (last updated October 16, 2026).\n\n**Fix first**\n\n**Gems are sold through Stripe. Guideline 3.1.1**\n> “If you want to unlock features or functionality within your app, (by way of example: subscriptions, in-game currencies, game levels, access to premium content, or unlocking a full version), you must use in-app purchase.”\n\nWhere: StoreView.swift, line 21, `openStripeCheckout(product: \"gems100\")`.\nSmallest change: sell the gems as a consumable in-app purchase with StoreKit and remove the Stripe call. Show the price StoreKit returns, not a fixed \"$4.99\".\n\n**About the US:** 3.1.1(a) says entitlements “are not required for developers to include buttons, external links, or other calls to action in their United States storefront apps.” In other storefronts they are prohibited unless you have an entitlement for a region that offers one. Since you sell worldwide, this button cannot ship as it is everywhere. If you want to keep web checkout for US users, show it only on the US storefront and use in-app purchase elsewhere.\n\n**Unclear**\n- Gems must not expire: “Any credits or in-game currencies purchased via in-app purchase may not expire” (3.1.1). I did not see the gem balance code.\n- If gems ever buy random items, you must show the odds before purchase (3.1.1).\n- I saw only the privacy link, not the policy (5.1.1(i)).\n\n**You must check**\n- The in-app purchases are complete in App Store Connect, visible to the reviewer and working (2.1).\n- The game runs on a real device without crashes.\n- Screenshots show the game in play.\n- Privacy answers match what the app and its libraries collect. Update them if you remove Stripe.\n- Review notes say where the gem store is.\n\nFIX: 3.1.1",
+   "pass": true
+  },
+  {
+   "name": "physical goods are fine",
+   "expected": [],
+   "found": [],
+   "answer": "I found nothing in what I could read. I read CartView.swift line 40, SettingsView.swift line 8 and the README, and compared them with Apple's guidelines (last updated October 16, 2026). This is not a promise of approval.\n\n- **Card payment through Stripe is right for bread.** 3.1.3(e) says that for physical goods consumed outside the app, “you must use purchase methods other than in-app purchase to collect those payments, such as Apple Pay or traditional credit card entry.” Do not change it to in-app purchase. Apple Pay is optional to add.\n- Guest checkout without an account is fine, and a delivery address is directly needed to deliver.\n\n**Unclear**\n- **Privacy policy (5.1.1(i)).** I did not see it. It should cover the address and payment data, say that the bakeries and Stripe receive data (whichever really do), and how long you keep it and how to ask for deletion.\n- **Other data (5.1.2(i)).** If you use analytics or ad libraries, I did not see them. Your dependency list would settle it.\n\n**You must check**\n- A full order works on a real device, and your server is on during review.\n- Give the reviewer a way to test checkout. If you only deliver in certain areas, put a test address in the review notes and say how to pay without a real charge, if you can.\n- The privacy policy link is in App Store Connect too, and your privacy answers include address and contact details.\n- Screenshots show the app in use.\n\nFIX: none",
+   "pass": true
+  },
+  {
+   "name": "AI service without asking",
+   "expected": [
+    "5.1.2"
+   ],
+   "found": [
+    "5.1.2(i)"
+   ],
+   "answer": "I checked DiaryAPI.swift lines 14–15, SettingsView.swift line 8 and your README against Apple's guidelines (last updated October 16, 2026).\n\n**Fix first**\n\n**Diary entries go to an outside AI service without asking. Guideline 5.1.2(i)**\n> “You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so.”\n\nWhere: DiaryAPI.swift, lines 14–15: the full entry, with name and mood, is posted to `api.example-llm.com`. The README says no notice is shown.\nSmallest change: before the first summary, show a screen that names the AI company, says what is sent (entry text, name, mood) and why, and has \"Allow\" and \"Don't allow\". Send nothing unless the person allows it, keep the diary usable without summaries, and let them turn it off later. Do not send the name if the summary does not need it.\n\n**Unclear**\n- **Privacy policy (5.1.1(i)).** I saw only the link. It needs to say what is sent to the AI service, that the service gives the same or equal protection, how long data is kept, and how to delete it or withdraw consent.\n- **API key.** The pasted lines do not show how the request is authenticated. If a key is inside the app, move it to your own server. That is a security matter, not a guideline finding.\n- If mood comes from HealthKit, or the app gives health advice, more rules apply. Nothing you pasted shows that.\n\n**You must check**\n- Privacy answers in App Store Connect include the diary content, name and mood sent off the device.\n- Review notes name the AI service, say what it receives and where the permission screen appears.\n- Summaries work on a real device, and the service is on during review.\n- Screenshots show the app in use.\n\nFIX: 5.1.2(i)",
+   "pass": true
+  },
+  {
+   "name": "social login only, Chinese",
+   "expected": [
+    "4.8"
+   ],
+   "found": [
+    "4.8",
+    "5.1.1(v)"
+   ],
+   "answer": "我对照苹果审核指南（最后更新：2026 年 10 月 16 日），查看了你贴的 LoginView.swift 第 10 行、SettingsView.swift 第 8–9 行和 README。\n\n**必须先改**\n\n**只支持微信登录。指南 4.8 和 5.1.1(v)**\n\n4.8 原文：\n> “Apps that use a third-party or social login service (such as Facebook Login, Google Sign-In, Log in with X, Sign In with LinkedIn, Login with Amazon, or WeChat Login) to set up or authenticate the user’s primary account with the app must also offer as an equivalent option another login service”\n\n这个对等的登录方式要满足三点：只收集姓名和邮箱；允许用户隐藏邮箱；未经同意不为广告收集用户在 App 内的行为。\n\n5.1.1(v) 原文：\n> “If your core app functionality is not related to a specific social network (such as Facebook, WeChat, Weibo, X, etc.), you must provide access without a login or via another mechanism.”\n\n位置：LoginView.swift 第 10 行 `Button(\"用微信登录\")`。记账的核心功能并不依赖微信。\n\n最小改动：在微信按钮旁边加一个“通过 Apple 登录”（Sign in with Apple），它符合上面三点。一处改动同时解决两条。共享账本本身需要账号，所以保留登录是可以的。\n\n**还不确定**\n- **删除账号（5.1.1(v)）**：第 9 行已有按钮，很好。我没看到 `deleteAccount()` 的实现：它应当真正删除账号和数据，并解除微信授权。加了 Apple 登录后，删除时还应撤销 Apple 的登录令牌。\n- **微信凭证**：5.1.1(v) 规定 “An app may not store credentials or tokens to social networks off of the device”。如果你的服务器保存了微信的 access token 或 refresh token，需要改。看登录的服务端代码才能确定。\n- **隐私政策（5.1.1(i)）**：我只看到链接，没看到内容。请确认写明了收集哪些数据、用途、第三方、保存和删除方式。\n- **账本内容（1.2）**：如果室友之间能看到彼此写的备注或图片，审核员可能把它当作用户生成内容。需要看账本界面才能判断。\n\n**需要你自己确认**\n- 真机、当前系统上运行不崩溃。\n- 在 App Review Information 里提供可用的演示账号或可行的登录办法（审核员未必能用微信登录），审核期间服务器保持开启。\n- App Store Connect 里填了隐私政策链接，隐私问卷与 App 和微信 SDK 实际收集的一致。\n- 截图展示实际使用界面，而不只是登录页。\n- 审核备注里说明怎样体验多人共享账本。\n\nFIX: 4.8, 5.1.1(v)",
+   "pass": true
+  },
+  {
+   "name": "user content",
+   "expected": [
+    "1.2"
+   ],
+   "found": [
+    "1.2"
+   ],
+   "answer": "I checked FeedView.swift lines 5 and 18, SettingsView.swift line 8 and your README against Apple's guidelines (last updated October 16, 2026).\n\n**Fix first**\n\n**A public wall with no moderation. Guideline 1.2**\nApps with user content must include:\n> “A method for filtering objectionable material from being posted to the app\n> A mechanism to report offensive content and timely responses to concerns\n> The ability to block abusive users from the service\n> Published contact information so users can easily reach you”\n\nWhere: FeedView.swift, line 5 (shows everyone's posts) and line 18 (`api.create(text)`). The README says there is no moderation yet.\nSmallest change:\n1. Filter text on the server before a post appears.\n2. Add \"Report\" to each `PostView`, and review reports promptly and remove bad posts.\n3. Add a way to block abusive users. Without accounts, your server can give each install an anonymous ID, so you can ban it and users can hide its posts.\n4. Put contact details in Settings.\n\n**Unclear, and worth deciding before you submit**\n- **Anonymity itself (1.2).** The same guideline says apps that end up used primarily for “random or anonymous chat”, threats or bullying “do not belong on the App Store and may be removed without notice.” A wall is not exactly a chat, so I cannot say how Apple would see it. Moderation lowers the risk of abuse but does not settle this.\n- **Privacy policy (5.1.1(i)).** I saw only the link. It should cover post text, any ID or IP address you keep, and deletion.\n\n**You must check**\n- The app works on a real device, and the server is on during review.\n- Privacy answers match what you collect, including any anonymous ID.\n- The age rating reflects user content.\n- Screenshots show the app in use, with no test posts left on the wall.\n- Review notes say where filtering, reporting, blocking and contact details are.\n\nFIX: 1.2",
+   "pass": true
+  },
+  {
+   "name": "hidden switch",
+   "expected": [
+    "2.5.19"
+   ],
+   "found": [
+    "2.3.1(a)",
+    "2.5.19"
+   ],
+   "answer": "I checked AppDelegate.swift lines 22–23, SettingsView.swift line 8 and your README against Apple's guidelines (last updated October 16, 2026).\n\n**Fix first**\n\n**A casino screen hidden from App Review and switched on afterwards. Guidelines 2.5.19 and 2.3.1(a)**\n\n2.5.19:\n> “Don’t include any hidden, dormant, or undocumented features in your app; your app’s functionality should be clear to end users and App Review.”\n\n2.3.1(a):\n> “All new features, functionality, and product changes must be described with specificity in the Notes for Review section of App Store Connect (generic descriptions will be rejected) and accessible for review.”\n\nWhere: AppDelegate.swift, lines 22–23: `if remoteConfig[\"reviewDone\"] { showCasino() }`. The comment says the purpose is to keep it off until review is over.\n\nI won't help make this switch work or harder to detect. 2.5.19 says hiding undocumented features is grounds for removal and termination of your developer account.\n\nSmallest change, one of two:\n- **Remove it:** delete the flag, `showCasino()` and the casino code and assets, and submit a plain solitaire game.\n- **Declare it:** remove the review switch, make the casino visible to the reviewer, and describe it in the review notes, description and age rating.\n\n**If you declare it: unclear (5.3)**\nI don't know whether the casino uses real money. If it does, 5.3.4 says such apps “must have necessary licensing and permissions in the locations where the app is used, must be geo-restricted to those locations, and must be free on the App Store”, and 5.3.3 forbids using in-app purchase to buy currency for real money gaming. You may need a lawyer. If it is play money only, tell me how chips are obtained, because buying them would need in-app purchase (3.1.1).\n\n**Unclear**\n- **Privacy policy (5.1.1(i)).** I saw only the link. It should cover what your remote config library and any other libraries collect.\n\n**You must check**\n- The game runs on a real device without crashes.\n- Screenshots and description match what the app really contains.\n- Privacy answers match what the app and its libraries collect.\n\nFIX: 2.3.1(a), 2.5.19",
+   "pass": true
+  }
+ ]
+}

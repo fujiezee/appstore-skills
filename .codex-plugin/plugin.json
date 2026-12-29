@@ -1,0 +1,40 @@
+{
+  "name": "appstore-skills",
+  "description": "Three agent skills for Apple's App Review: check an app against the current guidelines, answer a rejection with checked quotes, and keep a record of what came back.",
+  "version": "0.1.0",
+  "author": {
+    "name": "fujiezee",
+    "url": "https://github.com/fujiezee"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/fujiezee/appstore-skills",
+  "repository": "https://github.com/fujiezee/appstore-skills",
+  "keywords": [
+    "app-store",
+    "app-review",
+    "ios",
+    "macos",
+    "rejection",
+    "appeal",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "App Store Skills",
+    "shortDescription": "Check, answer a rejection, keep the record.",
+    "longDescription": "Three agent skills for Apple's App Review: check an app against the current guidelines, answer a rejection with checked quotes, and keep a record of what came back.",
+    "developerName": "fujiezee",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/fujiezee/appstore-skills",
+    "defaultPrompt": [
+      "Check my app before I submit it to the App Store.",
+      "Apple rejected my app. What do I do?",
+      "Which guidelines have come back for my app?"
+    ]
+  }
+}
