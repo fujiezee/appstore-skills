@@ -1,9 +1,9 @@
 # Tasks
 
 - [x] Scope confirmed by the user
-- [ ] Tool: guidelines, quotes, submissions, messages, replies, history
-- [ ] Three skills and their references
-- [ ] Unit tests, and a try with Apple's real page
-- [ ] READMEs in English and Chinese, with images
-- [ ] Evals
+- [x] Tool: guidelines, quotes, submissions, messages, replies, history
+- [x] Three skills and their references
+- [x] Unit tests, and a try with Apple's real page
+- [x] READMEs in English and Chinese, with images
+- [x] Evals run through subagents; limits are in `evals/README.md`
 - [ ] Published

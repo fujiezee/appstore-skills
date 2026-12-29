@@ -16,7 +16,9 @@ current guidelines first if there are none.
    `reviewbook.py message-add S1 <file> --kind rejection|information|removal`.
    A request for information is `information`, even under a guideline number. The
    answer gives the guidelines' text, a bug fix offer, earlier messages about the
-   same guideline, and whether an appeal is possible now.
+   same guideline, and whether an appeal is possible now. The tool knows only
+   what was recorded: if the user already replied or appealed, go by that. Do not
+   save a message that is only retold; go on without the record.
 3. **Say what it means,** for each guideline:
    - Apple's words, quoted
    - the part of the guideline it points to, quoted

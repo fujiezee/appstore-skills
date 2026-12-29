@@ -318,8 +318,9 @@ def options(m: dict, events: list[dict]) -> dict:
     """What Apple's own process rules allow for this message."""
     subs, messages = of(events, "submission"), of(events, "message")
     app = subs[m["submission"]]["app"]
-    replies = [e for e in events if e["type"] == "reply" and e["message"] == m["id"]]
-    kinds = [r["kind"] for r in replies]
+    # Apple may answer a reply with a new message about the same submission, so look at all of them.
+    same = {x["id"] for x in messages.values() if x["submission"] == m["submission"]}
+    kinds = [e["kind"] for e in events if e["type"] == "reply" and e["message"] in same]
     resubmitted = [s["id"] for s in subs.values() if m["id"] in s["after"]]
     order = list(messages)
     earlier = [x for x in messages.values() if order.index(x["id"]) < order.index(m["id"]) and subs[x["submission"]]["app"] == app]
@@ -329,11 +330,11 @@ def options(m: dict, events: list[dict]) -> dict:
     if m["kind"] == "information":
         no.append("this asks for information, so answer it; Apple says not to appeal such a request")
     if "appeal" in kinds:
-        no.append("an appeal was already filed for this message; Apple allows one")
+        no.append("an appeal was already filed for this submission; Apple allows one")
     if resubmitted:
         no.append(f"a changed build was already submitted ({', '.join(resubmitted)}); Apple says not to appeal then")
     if not set(kinds) & {"explain", "answer"}:
-        no.append("reply in App Store Connect first; Apple says to appeal only if that does not settle it")
+        no.append("no reply is recorded; Apple says to reply in App Store Connect first, and to appeal only if that does not settle it")
     out = {"appeal": {"possible_now": not no, "why_not": no}, "bug_fix_offer": m["offer"]}
     again = [g for g in m["guidelines"] if g in deferred]
     if m["offer"] and again:

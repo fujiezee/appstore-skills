@@ -152,8 +152,8 @@ class Process(Case):
 
     def test_reply_comes_before_an_appeal(self):
         self.message()
-        self.assertIn("reply in App Store Connect first", self.appeal()["why_not"][0])
-        self.assertIn("reply in App Store Connect first", self.reply("appeal")["warning"][0])
+        self.assertIn("no reply is recorded", self.appeal()["why_not"][0])
+        self.assertIn("no reply is recorded", self.reply("appeal")["warning"][0])
 
     def test_one_appeal(self):
         self.message()
@@ -161,6 +161,17 @@ class Process(Case):
         self.assertTrue(self.appeal()["possible_now"])
         self.assertNotIn("warning", self.reply("appeal"))
         self.assertIn("allows one", self.appeal()["why_not"][0])
+
+    def test_reply_to_an_earlier_message_counts(self):
+        self.message()
+        self.reply("explain")
+        self.message("We read your reply. " + SPAM)
+        self.assertTrue(self.appeal("M2")["possible_now"])
+        self.reply("appeal", "M2")
+        self.assertIn("allows one", self.appeal("M1")["why_not"][0])
+        self.submit(version="2.0")
+        self.message(sub="S2")
+        self.assertFalse(self.appeal("M3")["possible_now"])
 
     def test_no_appeal_after_a_changed_build(self):
         self.message()

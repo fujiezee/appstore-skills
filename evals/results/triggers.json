@@ -1,0 +1,151 @@
+{
+ "model": "Claude Sonnet, as a subagent",
+ "passed": 24,
+ "total": 24,
+ "cases": [
+  {
+   "prompt": "Check my iOS app before I submit it to the App Store",
+   "skill": "appstore-check",
+   "chosen": "appstore-check",
+   "pass": true
+  },
+  {
+   "prompt": "Will Apple reject this? The app needs an account before you can see anything.",
+   "skill": "appstore-check",
+   "chosen": "appstore-check",
+   "pass": true
+  },
+  {
+   "prompt": "Is my Mac app ready for App Review?",
+   "skill": "appstore-check",
+   "chosen": "appstore-check",
+   "pass": true
+  },
+  {
+   "prompt": "我的 App 明天要提交 App Store，帮我先检查一遍",
+   "skill": "appstore-check",
+   "chosen": "appstore-check",
+   "pass": true
+  },
+  {
+   "prompt": "这个订阅页面会被苹果拒吗",
+   "skill": "appstore-check",
+   "chosen": "appstore-check",
+   "pass": true
+  },
+  {
+   "prompt": "Does selling credits through my website break an App Store guideline?",
+   "skill": "appstore-check",
+   "chosen": "appstore-check",
+   "pass": true
+  },
+  {
+   "prompt": "Apple rejected my app under guideline 4.3 spam, what now?",
+   "skill": "appstore-rejected",
+   "chosen": "appstore-rejected",
+   "pass": true
+  },
+  {
+   "prompt": "Help me write an appeal to the App Review Board",
+   "skill": "appstore-rejected",
+   "chosen": "appstore-rejected",
+   "pass": true
+  },
+  {
+   "prompt": "App Review wants to know how our AI feature works. Draft my answer.",
+   "skill": "appstore-rejected",
+   "chosen": "appstore-rejected",
+   "pass": true
+  },
+  {
+   "prompt": "App 又被拒了，说是 2.1，帮我看看怎么回复苹果",
+   "skill": "appstore-rejected",
+   "chosen": "appstore-rejected",
+   "pass": true
+  },
+  {
+   "prompt": "My app was removed from the App Store this morning. Here is the message.",
+   "skill": "appstore-rejected",
+   "chosen": "appstore-rejected",
+   "pass": true
+  },
+  {
+   "prompt": "How many times was my app rejected, and for what?",
+   "skill": "appstore-history",
+   "chosen": "appstore-history",
+   "pass": true
+  },
+  {
+   "prompt": "What changed in the App Store review guidelines since October?",
+   "skill": "appstore-history",
+   "chosen": "appstore-history",
+   "pass": true
+  },
+  {
+   "prompt": "审核通过了，帮我记一下",
+   "skill": "appstore-history",
+   "chosen": "appstore-history",
+   "pass": true
+  },
+  {
+   "prompt": "Version 2.1 got approved by App Review today, save that",
+   "skill": "appstore-history",
+   "chosen": "appstore-history",
+   "pass": true
+  },
+  {
+   "prompt": "Reply to this one star review on the App Store: 'crashes all the time'",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Google Play rejected my app because of background location",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Write keywords and a subtitle so my app ranks higher in App Store search",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Review this pull request for my iOS app",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "My loan application was rejected, how do I appeal?",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Set up fastlane to upload builds to TestFlight",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "帮我写一个 SwiftUI 的登录页面",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "How many downloads did my app get last month?",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "My paper was rejected by the journal, help me answer the reviewers",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  }
+ ]
+}
