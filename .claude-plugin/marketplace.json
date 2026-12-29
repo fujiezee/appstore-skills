@@ -1,0 +1,20 @@
+{
+  "name": "appstore-skills",
+  "owner": {
+    "name": "fujiezee",
+    "url": "https://github.com/fujiezee"
+  },
+  "metadata": {
+    "description": "Three agent skills for Apple's App Review: check an app against the current guidelines, answer a rejection with checked quotes, and keep a record of what came back."
+  },
+  "plugins": [
+    {
+      "name": "appstore-skills",
+      "source": "./",
+      "description": "Three agent skills for Apple's App Review: check an app against the current guidelines, answer a rejection with checked quotes, and keep a record of what came back.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}
