@@ -1,0 +1,12 @@
+{
+  "name": "appstore-skills",
+  "title": ["App 被苹果拒了？", "先看清它写了什么"],
+  "tagline": "对照苹果的审核指南，检查你的 App 和回复草稿的 agent skills。",
+  "alt": "虚构示例：从苹果的消息里读出两条指南，发现回复草稿没有回答 5.1.1(v)，记录显示同一条指南又出现了。",
+  "palette": "cobalt",
+  "scenes": [
+    {"label": "看懂消息", "run": "demo", "lines": [1, 3], "mark": [3], "note": "苹果提到的指南。消息里的密码已去掉"},
+    {"label": "检查回复", "run": "demo", "lines": [8, 9, 10, 11], "mark": [10], "note": "苹果问到了这一条，草稿还没回答"},
+    {"label": "记住结果", "run": "demo", "lines": [13, 14], "mark": [13], "note": "下一版提交前，先查这一条"}
+  ]
+}

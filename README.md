@@ -1,15 +1,15 @@
-# appstore-skills
+# App Store rejection skills for Claude Code and Codex
 
 English | [简体中文](README.zh-CN.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <img src="assets/hero-light.png" alt="Rejected? Read what Apple wrote. A checked draft reply: one quote is not Apple's words, guideline 5.1.1(v) is not answered, and the device is still to fill in.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <img src="assets/readme/hero-light.svg" alt="In a made-up example, two guidelines are read from Apple's message, the draft reply is found to leave 5.1.1(v) unanswered, and the record shows that the same guideline came back.">
 </picture>
 
-Agent skills for Apple's App Review: check your app against the current
-guidelines, answer a rejection with checked quotes, and keep a record of what
-came back.
+**appstore-skills** helps when Apple rejects your app, and before that. It checks
+your app against the current App Review Guidelines, answers a rejection with
+Apple's exact words, and keeps a record of what came back.
 
 ```text
 /plugin marketplace add fujiezee/appstore-skills
@@ -93,6 +93,8 @@ This project is not affiliated with Apple.
   rules before posting on Reddit, and learn from what gets removed.
 - [xiaohongshu-skills](https://github.com/fujiezee/xiaohongshu-skills): turn
   real experience into Xiaohongshu (RedNote) notes, and learn from your numbers.
+- [animated-github-readme](https://github.com/fujiezee/animated-github-readme): turn
+  a real run of your project into an animated README image, and help people find it.
 
 ## Development
 
