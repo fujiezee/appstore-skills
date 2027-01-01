@@ -1,13 +1,13 @@
-# appstore-skills
+# 应对 App Store 审核被拒的 Claude Code / Codex skills
 
 [English](README.md) | 简体中文
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.png">
-  <img src="assets/hero-zh-light.png" alt="被拒了？先看清苹果写了什么。一份检查过的回复草稿：有一句不是苹果的原话，5.1.1(v) 还没回答，设备等你填写。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero.zh-dark.svg">
+  <img src="assets/readme/hero.zh-light.svg" alt="虚构示例：从苹果的消息里读出两条指南，发现回复草稿没有回答 5.1.1(v)，记录显示同一条指南又出现了。">
 </picture>
 
-帮你应对苹果 App 审核的 agent skills：提交前对照最新的审核指南检查，被拒后写出引用准确的回复，并记录哪些问题又出现了。
+**appstore-skills** 帮你应对苹果 App 审核：提交前对照最新的审核指南检查，被拒后写出引用准确的回复，并记录哪些问题又出现了。
 
 ```text
 /plugin marketplace add fujiezee/appstore-skills
@@ -77,6 +77,7 @@ npx skills add fujiezee/appstore-skills --skill appstore-rejected
 - [x-skills](https://github.com/fujiezee/x-skills)：发 X（Twitter）之前先预测，再看真实数据，留下对你账号有效的做法。
 - [reddit-skills](https://github.com/fujiezee/reddit-skills)：在 Reddit 发帖前先查社区规则，并从被删的帖子里学习。
 - [xiaohongshu-skills](https://github.com/fujiezee/xiaohongshu-skills)：把真实经历写成小红书笔记，再从自己的数据里学习。
+- [animated-github-readme](https://github.com/fujiezee/animated-github-readme)：把项目真实的运行结果做成会动的 README 首图，并让别人搜得到它。
 
 ## 开发
 

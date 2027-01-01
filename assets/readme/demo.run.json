@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "examples/demo.py"
+  ],
+  "exit_code": 0,
+  "recorded": "2027-01-02",
+  "output": [
+    "SYNTHETIC APP, MESSAGES AND GUIDELINES",
+    "",
+    "Message M1   2.1(a), 5.1.1(v); 1 password removed",
+    "  2.1(a)     (a) Apps should be finished. Include a demo account if the app has a login.",
+    "  5.1.1(v)   (v) Apps with accounts must let people delete the account in the app.",
+    "  Appeal     not now: no reply is recorded; Apple says to reply in App Store Connect first, and to appeal only if that does not settle it",
+    "",
+    "Draft check",
+    "  Not Apple's words   Include a demo account for every app",
+    "  Not answered        5.1.1(v)",
+    "  Still to fill in    [device]",
+    "",
+    "Message M2   5.1.1(v) again, first seen in M1",
+    "History      3 submissions, came back: 5.1.1(v), last result: approved"
+  ]
+}

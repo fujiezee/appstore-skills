@@ -1,0 +1,12 @@
+{
+  "name": "appstore-skills",
+  "title": ["Apple rejected your app.", "Answer what it wrote."],
+  "tagline": "Agent skills that check your app and your reply against Apple's guidelines.",
+  "alt": "In a made-up example, two guidelines are read from Apple's message, the draft reply is found to leave 5.1.1(v) unanswered, and the record shows that the same guideline came back.",
+  "palette": "cobalt",
+  "scenes": [
+    {"label": "Read the message", "run": "demo", "lines": [1, 3], "mark": [3], "note": "The guidelines that Apple named. A password was removed"},
+    {"label": "Check the reply", "run": "demo", "lines": [8, 9, 10, 11], "mark": [10], "note": "Apple asked about this, and the draft does not answer it"},
+    {"label": "Remember", "run": "demo", "lines": [13, 14], "mark": [13], "note": "Check this guideline first before the next build"}
+  ]
+}
